@@ -502,9 +502,10 @@ function WatchPlayer({ episodeId, speed, onSpeed, fullscreenHost, pip: documentP
   });
   useEffect(() => {
     const controller = subs.current;
-    const subtitle: SubtitleTrack | null = airplayMedia ? airplayMedia.subtitle ? {
+    const selectedTrack: SubtitleTrack | null = airplayMedia ? airplayMedia.subtitle ? {
       ...airplayMedia.subtitle, id: 'receiver-caption', format: 'vtt'
     } : null : renderTrack;
+    const subtitle = selectedTrack ? { ...selectedTrack, label: trackName(selectedTrack) } : null;
     const previous = shownTrack.current;
     const sameId = Boolean(subtitle && previous.controller === controller && previous.track?.id === subtitle.id);
     if (sameId && previous.track?.url === subtitle?.url && previous.retry === subtitleRetry) return;
